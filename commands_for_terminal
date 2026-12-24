@@ -2,3 +2,9 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 
 pip install -r requirements.txt
+
+python -m pytest tests/test_login.py::test_login.py::test_user_can_log_in --headed --slowmo 1000
+
+python -m pytest tests/test_auth.py --headed --slowmo 1000
+
+playwright install
