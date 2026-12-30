@@ -13,3 +13,9 @@ class BasePage:
     def open(self):
         self.page.goto(self.path)
         return self
+
+    def click_and_get_alert(self, button: Locator):
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        with self.page.expect_event("dialog") as dialog_text:
+            button.click()
+        return dialog_text.value.message

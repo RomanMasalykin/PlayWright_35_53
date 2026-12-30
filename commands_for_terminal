@@ -8,3 +8,5 @@ python -m pytest tests/test_login.py::test_login.py::test_user_can_log_in --head
 python -m pytest tests/test_auth.py --headed --slowmo 1000
 
 playwright install
+
+pytest --headed --slowmo 1000
